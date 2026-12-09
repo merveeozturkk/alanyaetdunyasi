@@ -65,33 +65,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   filterButtons.forEach(button => {
     button.addEventListener('click', () => {
-      // Remove active class from all buttons
       filterButtons.forEach(btn => btn.classList.remove('active'));
-      // Add active class to clicked button
       button.classList.add('active');
 
       const filterValue = button.getAttribute('data-filter');
 
-      // Scroll container back to start when filter changes
       if (productsGrid) {
         productsGrid.scrollTo({ left: 0, behavior: 'smooth' });
       }
 
       productCards.forEach(card => {
-        card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        
         if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 50);
+          card.classList.remove('is-hidden');
+          card.style.display = '';
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
         } else {
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.9)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 300);
+          card.classList.add('is-hidden');
+          card.style.display = '';
         }
       });
     });
@@ -103,13 +94,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (productsGrid && prevBtn && nextBtn) {
     prevBtn.addEventListener('click', () => {
-      // Scroll by visible width of the grid container (multi-card scroll)
       const scrollAmount = productsGrid.clientWidth;
       productsGrid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
     });
 
     nextBtn.addEventListener('click', () => {
-      // Scroll by visible width of the grid container (multi-card scroll)
       const scrollAmount = productsGrid.clientWidth;
       productsGrid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     });
@@ -120,12 +109,50 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
 
   const WHATSAPP_PHONE = '905418616951';
+  const MIN_ORDER_AMOUNT = 500;
+
+  function formatTL(amount) {
+    return Math.round(amount).toLocaleString('tr-TR') + ' ₺';
+  }
+
+  function getWeightMultiplier(weightLabel) {
+    const map = {
+      '500 Gr': 0.5,
+      '1 Kg': 1,
+      '1.5 Kg': 1.5,
+      '2 Kg': 2,
+      '3 Kg': 3,
+      '1 Adet': 1,
+      '2 Adet': 2,
+      '3 Adet': 3
+    };
+    return map[weightLabel] || 1;
+  }
+
+  function getProductBasePrice(id) {
+    const card = document.getElementById(id);
+    if (!card) return 0;
+    const price = parseFloat(card.getAttribute('data-price'));
+    return isNaN(price) ? 0 : price;
+  }
 
   // State
   let cart = [];
   try {
     const savedCart = localStorage.getItem('aed_cart');
-    if (savedCart) cart = JSON.parse(savedCart);
+    if (savedCart) {
+      cart = JSON.parse(savedCart);
+      // Hydrate legacy cart items without unitPrice
+      cart = cart.map(item => {
+        const basePrice = typeof item.unitPrice === 'number' && !isNaN(item.unitPrice)
+          ? item.unitPrice
+          : getProductBasePrice(item.id);
+        return {
+          ...item,
+          unitPrice: basePrice
+        };
+      });
+    }
   } catch (e) {
     cart = [];
   }
@@ -135,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const headerCartBadge = document.getElementById('header-cart-badge');
   const floatingCartBtn = document.getElementById('floating-cart-btn');
   const floatingCartBadge = document.getElementById('floating-cart-badge');
+  const floatingCartText = document.getElementById('floating-cart-text');
   const cartDrawer = document.getElementById('cart-drawer');
   const cartOverlay = document.getElementById('cart-overlay');
   const cartCloseBtn = document.getElementById('cart-close-btn');
@@ -143,10 +171,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartItemsWrapper = document.getElementById('cart-items-wrapper');
   const cartItemsList = document.getElementById('cart-items-list');
   const cartTotalCount = document.getElementById('cart-total-count');
+  const cartTotalPriceEl = document.getElementById('cart-total-price');
   const cartClearBtn = document.getElementById('cart-clear-btn');
   const cartFooter = document.getElementById('cart-footer');
   const whatsappOrderBtn = document.getElementById('btn-whatsapp-order');
   const toastContainer = document.getElementById('toast-container');
+
+  // Min Order Banner Elements
+  const cartServiceBanner = document.getElementById('cart-service-banner');
+  const cartBannerBadge = document.getElementById('cart-banner-badge');
+  const cartBannerText = document.getElementById('cart-banner-text');
+  const minOrderProgress = document.getElementById('min-order-progress');
+  const minOrderProgressBar = document.getElementById('min-order-progress-bar');
 
   // Form Fields
   const orderName = document.getElementById('order-name');
@@ -164,7 +200,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   } catch (e) {}
 
+  // Dynamic Price Update on Card Weight Change
+  document.querySelectorAll('.product-card').forEach(card => {
+    const select = card.querySelector('.weight-select');
+    const amountEl = card.querySelector('.price-amount');
+    const unitEl = card.querySelector('.price-unit');
+    const basePrice = parseFloat(card.getAttribute('data-price')) || 0;
+    const baseUnit = card.getAttribute('data-unit') || 'kg';
+
+    if (select && amountEl && unitEl && basePrice > 0) {
+      select.addEventListener('change', () => {
+        const selected = select.value;
+        const mult = getWeightMultiplier(selected);
+        const calcPrice = basePrice * mult;
+        amountEl.textContent = formatTL(calcPrice);
+        if (selected === '1 Kg' || selected === '1 Adet') {
+          unitEl.textContent = `/ ${baseUnit}`;
+        } else {
+          unitEl.textContent = `/ ${selected.toLowerCase()}`;
+        }
+      });
+    }
+  });
+
   // Helpers
+  function getItemTotal(item) {
+    const unitPrice = typeof item.unitPrice === 'number' ? item.unitPrice : getProductBasePrice(item.id);
+    const mult = getWeightMultiplier(item.weight);
+    return Math.round(unitPrice * mult * item.qty);
+  }
+
+  function getCartTotal() {
+    return cart.reduce((sum, item) => sum + getItemTotal(item), 0);
+  }
+
   function saveCart() {
     try {
       localStorage.setItem('aed_cart', JSON.stringify(cart));
@@ -200,13 +269,49 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function updateServiceBanner(totalPrice) {
+    if (!cartServiceBanner || !cartBannerBadge || !cartBannerText) return;
+
+    if (cart.length === 0) {
+      cartServiceBanner.classList.remove('is-warning');
+      cartBannerBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> ÜCRETSİZ PAKET SERVİS';
+      cartBannerText.innerHTML = `Alanya merkez içi <strong>minimum ${formatTL(MIN_ORDER_AMOUNT)}</strong> siparişlerde teslimat kapınıza kadar <strong>ücretsizdir</strong>.`;
+      if (minOrderProgress) minOrderProgress.style.display = 'none';
+      return;
+    }
+
+    const percent = Math.min(100, Math.round((totalPrice / MIN_ORDER_AMOUNT) * 100));
+    if (minOrderProgress && minOrderProgressBar) {
+      minOrderProgress.style.display = 'block';
+      minOrderProgressBar.style.width = `${percent}%`;
+    }
+
+    if (totalPrice < MIN_ORDER_AMOUNT) {
+      const remaining = MIN_ORDER_AMOUNT - totalPrice;
+      cartServiceBanner.classList.add('is-warning');
+      cartBannerBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> MİNİMUM SİPARİŞ ${formatTL(MIN_ORDER_AMOUNT)}`;
+      cartBannerText.innerHTML = `Ücretsiz paket servis için sepetinize <strong>${formatTL(remaining)}</strong> daha ürün ekleyin.`;
+    } else {
+      cartServiceBanner.classList.remove('is-warning');
+      cartBannerBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> ÜCRETSİZ PAKET SERVİS AKTİF';
+      cartBannerText.innerHTML = 'Siparişiniz ücretsiz paket servis limitine ulaştı. Hemen gönderebilirsiniz!';
+    }
+  }
+
   // Render Cart UI
   function renderCart() {
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+    const totalPrice = getCartTotal();
 
     if (headerCartBadge) headerCartBadge.textContent = totalItems;
     if (floatingCartBadge) floatingCartBadge.textContent = totalItems;
     if (cartTotalCount) cartTotalCount.textContent = totalItems;
+    if (cartTotalPriceEl) cartTotalPriceEl.textContent = formatTL(totalPrice);
+    if (floatingCartText) {
+      floatingCartText.textContent = totalItems > 0 ? `Sepetim • ${formatTL(totalPrice)}` : 'Sepetim';
+    }
+
+    updateServiceBanner(totalPrice);
 
     if (cart.length === 0) {
       if (cartEmpty) cartEmpty.style.display = 'block';
@@ -220,12 +325,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cartFooter) cartFooter.style.display = 'block';
 
     if (cartItemsList) {
-      cartItemsList.innerHTML = cart.map((item, index) => `
+      cartItemsList.innerHTML = cart.map((item, index) => {
+        const lineTotal = getItemTotal(item);
+        return `
         <div class="cart-item" data-index="${index}">
           <img src="${item.img}" alt="${item.name}" class="cart-item-img">
           <div class="cart-item-details">
             <h4 class="cart-item-name">${item.name}</h4>
-            <span class="cart-item-weight">${item.weight}</span>
+            <div class="cart-item-meta">
+              <span class="cart-item-weight">${item.weight}</span>
+              <span class="cart-item-price">${formatTL(lineTotal)}</span>
+            </div>
           </div>
           <div class="cart-item-controls">
             <button class="qty-btn btn-qty-minus" data-index="${index}" aria-label="Azalt">-</button>
@@ -236,7 +346,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       // Add event listeners for list controls
       cartItemsList.querySelectorAll('.btn-qty-minus').forEach(btn => {
@@ -282,6 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const id = btn.getAttribute('data-id');
       const name = btn.getAttribute('data-name');
       const img = btn.getAttribute('data-img');
+      const unitPrice = parseFloat(btn.getAttribute('data-price')) || getProductBasePrice(id);
 
       // Get selected weight/amount
       let weight = '1 Kg';
@@ -292,8 +404,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const existingItem = cart.find(item => item.id === id && item.weight === weight);
       if (existingItem) {
         existingItem.qty += 1;
+        existingItem.unitPrice = unitPrice;
       } else {
-        cart.push({ id, name, weight, img, qty: 1 });
+        cart.push({ id, name, weight, img, unitPrice, qty: 1 });
       }
 
       saveCart();
@@ -340,6 +453,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      const totalPrice = getCartTotal();
+      if (totalPrice < MIN_ORDER_AMOUNT) {
+        const remaining = MIN_ORDER_AMOUNT - totalPrice;
+        alert(`Alanya içi paket servis alt limiti ${formatTL(MIN_ORDER_AMOUNT)}'dir. Devam etmek için sepetinize ${formatTL(remaining)} daha ürün ekleyiniz.`);
+        return;
+      }
+
       const name = orderName ? orderName.value.trim() : '';
       const phone = orderPhone ? orderPhone.value.trim() : '';
       const address = orderAddress ? orderAddress.value.trim() : '';
@@ -379,7 +499,7 @@ document.addEventListener('DOMContentLoaded', () => {
       msg += `📞 *Telefon:* ${phone}\n`;
       msg += `📍 *Teslimat Adresi:* ${address}\n`;
       msg += `💳 *Ödeme Tercihi:* ${paymentMethod}\n`;
-      msg += `🛵 *Teslimat:* Alanya İçi Ücretsiz (Min. 500 TL)\n`;
+      msg += `🛵 *Teslimat:* Alanya İçi Ücretsiz\n`;
       if (note) {
         msg += `📝 *Sipariş Notu:* ${note}\n`;
       }
@@ -387,8 +507,12 @@ document.addEventListener('DOMContentLoaded', () => {
       msg += `🛒 *Sipariş Edilen Ürünler:*\n`;
 
       cart.forEach(item => {
-        msg += `• ${item.qty} Adet - ${item.name} (${item.weight})\n`;
+        const lineTotal = getItemTotal(item);
+        msg += `• ${item.qty} × ${item.name} (${item.weight}) — ${formatTL(lineTotal)}\n`;
       });
+
+      msg += `----------------------------------\n`;
+      msg += `💰 *Toplam Tutar:* ${formatTL(totalPrice)}`;
 
       // Redirect to WhatsApp
       const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(msg)}`;

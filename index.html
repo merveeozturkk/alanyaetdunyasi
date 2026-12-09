@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="favicon.png">
 
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -189,12 +189,13 @@
         <button class="slider-arrow prev-btn" id="slider-prev" aria-label="Önceki Ürünler"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="products-grid" id="products-grid">
         <!-- 1. Dana Antrikot -->
-        <div class="product-card" data-category="kirmizi" id="prod-antrikot">
+        <div class="product-card" data-category="kirmizi" id="prod-antrikot" data-price="890" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/dana_antrikot.jpg" alt="Dana Antrikot" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Antrikot</h3>
+            <div class="product-price-tag"><span class="price-amount">890 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Doğal besi danalardan elde edilen, lokum kıvamında taze antrikot.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -206,7 +207,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-antrikot" data-name="Dana Antrikot" data-img="assets/dana_antrikot.jpg">
+            <button class="add-to-cart-btn" data-id="prod-antrikot" data-name="Dana Antrikot" data-img="assets/dana_antrikot.jpg" data-price="890" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -214,12 +215,13 @@
         </div>
 
         <!-- 2. Dana Kıyma -->
-        <div class="product-card" data-category="kirmizi" id="prod-kiyma">
+        <div class="product-card" data-category="kirmizi" id="prod-kiyma" data-price="650" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/taze_kiyma.png" alt="Dana Kıyma" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Kıyma</h3>
+            <div class="product-price-tag"><span class="price-amount">650 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Hijyenik koşullarda günlük taze çekilen, az yağlı dana kıyması.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -231,7 +233,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-kiyma" data-name="Dana Kıyma" data-img="assets/taze_kiyma.png">
+            <button class="add-to-cart-btn" data-id="prod-kiyma" data-name="Dana Kıyma" data-img="assets/taze_kiyma.png" data-price="650" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -239,12 +241,13 @@
         </div>
 
         <!-- 3. Kuzu Pirzola -->
-        <div class="product-card" data-category="kirmizi" id="prod-kuzupirzola">
+        <div class="product-card" data-category="kirmizi" id="prod-kuzupirzola" data-price="980" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kuzu_pirzola.jpg" alt="Kuzu Pirzola" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Kuzu Pirzola</h3>
+            <div class="product-price-tag"><span class="price-amount">980 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Süt kuzularından hazırlanan, nefis kemikli kuzu pirzola.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -256,7 +259,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-kuzupirzola" data-name="Kuzu Pirzola" data-img="assets/kuzu_pirzola.jpg">
+            <button class="add-to-cart-btn" data-id="prod-kuzupirzola" data-name="Kuzu Pirzola" data-img="assets/kuzu_pirzola.jpg" data-price="980" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -264,12 +267,13 @@
         </div>
 
         <!-- 4. Dana Kuşbaşı -->
-        <div class="product-card" data-category="kirmizi" id="prod-danakusbasi">
+        <div class="product-card" data-category="kirmizi" id="prod-danakusbasi" data-price="690" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/DANA-KUSBASI.webp" alt="Dana Kuşbaşı" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Kuşbaşı</h3>
+            <div class="product-price-tag"><span class="price-amount">690 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yemeklik ve kebaplık, sinirlerinden ayıklanmış taze dana kuşbaşı.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -281,7 +285,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danakusbasi" data-name="Dana Kuşbaşı" data-img="assets/DANA-KUSBASI.webp">
+            <button class="add-to-cart-btn" data-id="prod-danakusbasi" data-name="Dana Kuşbaşı" data-img="assets/DANA-KUSBASI.webp" data-price="690" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -289,12 +293,13 @@
         </div>
 
         <!-- 5. Dana Biftek -->
-        <div class="product-card" data-category="kirmizi" id="prod-danabiftek">
+        <div class="product-card" data-category="kirmizi" id="prod-danabiftek" data-price="820" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/dana-biftek-b6f7fb.jpg" alt="Dana Biftek" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Biftek</h3>
+            <div class="product-price-tag"><span class="price-amount">820 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Izgaralık ve tava için özel dilimlenmiş, yumuşak dana biftek.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -306,7 +311,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danabiftek" data-name="Dana Biftek" data-img="assets/dana-biftek-b6f7fb.jpg">
+            <button class="add-to-cart-btn" data-id="prod-danabiftek" data-name="Dana Biftek" data-img="assets/dana-biftek-b6f7fb.jpg" data-price="820" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -314,12 +319,13 @@
         </div>
 
         <!-- 6. Dana Kavurma -->
-        <div class="product-card" data-category="kirmizi" id="prod-danakavurma">
+        <div class="product-card" data-category="kirmizi" id="prod-danakavurma" data-price="950" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/dana-kavurmalik-et-65-407.jpg" alt="Dana Kavurma" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Kavurma</h3>
+            <div class="product-price-tag"><span class="price-amount">950 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Geleneksel yöntemlerle hazırlanan, lokum kıvamında taze dana kavurma.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -331,7 +337,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danakavurma" data-name="Dana Kavurma" data-img="assets/dana-kavurmalik-et-65-407.jpg">
+            <button class="add-to-cart-btn" data-id="prod-danakavurma" data-name="Dana Kavurma" data-img="assets/dana-kavurmalik-et-65-407.jpg" data-price="950" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -339,12 +345,13 @@
         </div>
 
         <!-- 7. Dana İncik (Ossobuco) -->
-        <div class="product-card" data-category="kirmizi" id="prod-danaincik">
+        <div class="product-card" data-category="kirmizi" id="prod-danaincik" data-price="640" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/dana-osso-buco-5e815e.webp" alt="Dana İncik (Ossobuco)" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana İncik (Ossobuco)</h3>
+            <div class="product-price-tag"><span class="price-amount">640 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yemeklere eşsiz lezzet katan, ilikli ve taze dana incik dilimleri.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -356,7 +363,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danaincik" data-name="Dana İncik (Ossobuco)" data-img="assets/dana-osso-buco-5e815e.webp">
+            <button class="add-to-cart-btn" data-id="prod-danaincik" data-name="Dana İncik (Ossobuco)" data-img="assets/dana-osso-buco-5e815e.webp" data-price="640" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -364,12 +371,13 @@
         </div>
 
         <!-- 8. Kuzu Kuşbaşı -->
-        <div class="product-card" data-category="kirmizi" id="prod-kuzukusbasi">
+        <div class="product-card" data-category="kirmizi" id="prod-kuzukusbasi" data-price="780" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kuzu-az-yagli-kusbasi-f9eb6a.webp" alt="Kuzu Kuşbaşı" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Kuzu Kuşbaşı</h3>
+            <div class="product-price-tag"><span class="price-amount">780 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Az yağlı süt kuzusundan hazırlanmış taze yemeklik kuzu kuşbaşı.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -381,7 +389,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-kuzukusbasi" data-name="Kuzu Kuşbaşı" data-img="assets/kuzu-az-yagli-kusbasi-f9eb6a.webp">
+            <button class="add-to-cart-btn" data-id="prod-kuzukusbasi" data-name="Kuzu Kuşbaşı" data-img="assets/kuzu-az-yagli-kusbasi-f9eb6a.webp" data-price="780" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -389,12 +397,13 @@
         </div>
 
         <!-- 9. Dana Bonfile -->
-        <div class="product-card" data-category="kirmizi" id="prod-danabonfile">
+        <div class="product-card" data-category="kirmizi" id="prod-danabonfile" data-price="1150" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/dana_bonfile.avif" alt="Dana Bonfile" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Bonfile</h3>
+            <div class="product-price-tag"><span class="price-amount">1.150 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yağsız, son derece yumuşak ve lokum kıvamında premium dana bonfile.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -406,7 +415,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danabonfile" data-name="Dana Bonfile" data-img="assets/dana_bonfile.avif">
+            <button class="add-to-cart-btn" data-id="prod-danabonfile" data-name="Dana Bonfile" data-img="assets/dana_bonfile.avif" data-price="1150" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -414,12 +423,13 @@
         </div>
 
         <!-- 10. Tavuk Göğsü -->
-        <div class="product-card" data-category="beyaz" id="prod-tavukgogsu">
+        <div class="product-card" data-category="beyaz" id="prod-tavukgogsu" data-price="240" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/tavuk_gogsu.jpg" alt="Tavuk Göğsü" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Tavuk Göğsü</h3>
+            <div class="product-price-tag"><span class="price-amount">240 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yüksek proteinli, taze temizlenmiş kemiksiz tavuk göğsü fileto.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -431,7 +441,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-tavukgogsu" data-name="Tavuk Göğsü" data-img="assets/tavuk_gogsu.jpg">
+            <button class="add-to-cart-btn" data-id="prod-tavukgogsu" data-name="Tavuk Göğsü" data-img="assets/tavuk_gogsu.jpg" data-price="240" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -439,12 +449,13 @@
         </div>
 
         <!-- 11. Tavuk Kanat -->
-        <div class="product-card" data-category="beyaz" id="prod-tavukkanat">
+        <div class="product-card" data-category="beyaz" id="prod-tavukkanat" data-price="260" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kuru-yolma-tavuk-kanat-700-gr-kandazla-8044a-.jpg" alt="Tavuk Kanat" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Tavuk Kanat</h3>
+            <div class="product-price-tag"><span class="price-amount">260 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Mangallık ve fırınlık, taze kuru yolma tavuk kanatları.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -456,7 +467,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-tavukkanat" data-name="Tavuk Kanat" data-img="assets/kuru-yolma-tavuk-kanat-700-gr-kandazla-8044a-.jpg">
+            <button class="add-to-cart-btn" data-id="prod-tavukkanat" data-name="Tavuk Kanat" data-img="assets/kuru-yolma-tavuk-kanat-700-gr-kandazla-8044a-.jpg" data-price="260" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -464,12 +475,13 @@
         </div>
 
         <!-- 12. Tavuk Kelebek -->
-        <div class="product-card" data-category="beyaz" id="prod-tavukkelebek">
+        <div class="product-card" data-category="beyaz" id="prod-tavukkelebek" data-price="220" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/tavuk-kelebek-kemikli-mi-822893ca-a15b-45ca-b876-223141cc06b8.avif" alt="Tavuk Kelebek" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Tavuk Kelebek</h3>
+            <div class="product-price-tag"><span class="price-amount">220 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Soslamaya ve ızgaraya uygun, taze kemikli tavuk kelebek kesim.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -481,7 +493,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-tavukkelebek" data-name="Tavuk Kelebek" data-img="assets/tavuk-kelebek-kemikli-mi-822893ca-a15b-45ca-b876-223141cc06b8.avif">
+            <button class="add-to-cart-btn" data-id="prod-tavukkelebek" data-name="Tavuk Kelebek" data-img="assets/tavuk-kelebek-kemikli-mi-822893ca-a15b-45ca-b876-223141cc06b8.avif" data-price="220" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -489,12 +501,13 @@
         </div>
 
         <!-- 13. Tavuk Pirzola -->
-        <div class="product-card" data-category="beyaz" id="prod-tavukpirzola">
+        <div class="product-card" data-category="beyaz" id="prod-tavukpirzola" data-price="250" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/tavuk-pirzola-5eab-1.webp" alt="Tavuk Pirzola" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Tavuk Pirzola</h3>
+            <div class="product-price-tag"><span class="price-amount">250 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Izgaralık taze tavuk pirzola, sulu ve lezzetli kemiksiz et.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -506,7 +519,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-tavukpirzola" data-name="Tavuk Pirzola" data-img="assets/tavuk-pirzola-5eab-1.webp">
+            <button class="add-to-cart-btn" data-id="prod-tavukpirzola" data-name="Tavuk Pirzola" data-img="assets/tavuk-pirzola-5eab-1.webp" data-price="250" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -514,12 +527,13 @@
         </div>
 
         <!-- 14. Tavuk Baget -->
-        <div class="product-card" data-category="beyaz" id="prod-tavukbaget">
+        <div class="product-card" data-category="beyaz" id="prod-tavukbaget" data-price="195" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/tavuk_baget.jpg" alt="Tavuk Baget" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Tavuk Baget</h3>
+            <div class="product-price-tag"><span class="price-amount">195 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Fırınlık ve haşlamalık, derisi üzerinde taze tavuk bagetler.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -531,7 +545,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-tavukbaget" data-name="Tavuk Baget" data-img="assets/tavuk_baget.jpg">
+            <button class="add-to-cart-btn" data-id="prod-tavukbaget" data-name="Tavuk Baget" data-img="assets/tavuk_baget.jpg" data-price="195" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -539,12 +553,13 @@
         </div>
 
         <!-- 15. Bütün Tavuk -->
-        <div class="product-card" data-category="beyaz" id="prod-butuntavuk">
+        <div class="product-card" data-category="beyaz" id="prod-butuntavuk" data-price="210" data-unit="adet">
           <div class="product-img-wrapper">
             <img src="assets/butun_tavuk.jpeg" alt="Bütün Tavuk" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Bütün Tavuk</h3>
+            <div class="product-price-tag"><span class="price-amount">210 ₺</span><span class="price-unit">/ adet</span></div>
             <p class="product-desc">Fırınlık ve haşlamalık, temizlenmiş taze bütün çiftlik tavuğu.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -554,7 +569,7 @@
             <option value="3 Adet">3 Adet</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-butuntavuk" data-name="Bütün Tavuk" data-img="assets/butun_tavuk.jpeg">
+            <button class="add-to-cart-btn" data-id="prod-butuntavuk" data-name="Bütün Tavuk" data-img="assets/butun_tavuk.jpeg" data-price="210" data-unit="adet">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -562,12 +577,13 @@
         </div>
 
         <!-- 16. Tavuk Kalçalı But -->
-        <div class="product-card" data-category="beyaz" id="prod-kalcalibut">
+        <div class="product-card" data-category="beyaz" id="prod-kalcalibut" data-price="175" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kalcali_but.jpg" alt="Tavuk Kalçalı But" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Tavuk Kalçalı But</h3>
+            <div class="product-price-tag"><span class="price-amount">175 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Sulu ve lezzetli taze tavuk kalçalı but dilimleri.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -579,7 +595,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-kalcalibut" data-name="Tavuk Kalçalı But" data-img="assets/kalcali_but.jpg">
+            <button class="add-to-cart-btn" data-id="prod-kalcalibut" data-name="Tavuk Kalçalı But" data-img="assets/kalcali_but.jpg" data-price="175" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -587,12 +603,13 @@
         </div>
 
         <!-- 17. Kasap Köfte -->
-        <div class="product-card" data-category="kirmizi" id="prod-kasapkofte">
+        <div class="product-card" data-category="kirmizi" id="prod-kasapkofte" data-price="680" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kasap_kofte.jpg" alt="Kasap Köfte" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Kasap Köfte</h3>
+            <div class="product-price-tag"><span class="price-amount">680 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Geleneksel tarifimizle günlük yoğrulan ev yapımı kasap köfte.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -604,7 +621,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-kasapkofte" data-name="Kasap Köfte" data-img="assets/kasap_kofte.jpg">
+            <button class="add-to-cart-btn" data-id="prod-kasapkofte" data-name="Kasap Köfte" data-img="assets/kasap_kofte.jpg" data-price="680" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -612,12 +629,13 @@
         </div>
 
         <!-- 18. Kasap Sucuk -->
-        <div class="product-card" data-category="kirmizi" id="prod-sucuk">
+        <div class="product-card" data-category="kirmizi" id="prod-sucuk" data-price="850" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kasap_sucuk.jpg" alt="Kasap Sucuk" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Kasap Sucuk</h3>
+            <div class="product-price-tag"><span class="price-amount">850 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Kendi imalatımız olan, özel baharatlı doğal kurutulmuş kasap sucuğu.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -629,7 +647,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-sucuk" data-name="Kasap Sucuk" data-img="assets/kasap_sucuk.jpg">
+            <button class="add-to-cart-btn" data-id="prod-sucuk" data-name="Kasap Sucuk" data-img="assets/kasap_sucuk.jpg" data-price="850" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -637,12 +655,13 @@
         </div>
 
         <!-- 19. Dana Jülyen -->
-        <div class="product-card" data-category="kirmizi" id="prod-danajulyen">
+        <div class="product-card" data-category="kirmizi" id="prod-danajulyen" data-price="760" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/dana-julyen-kesim-5dc3-d.jpeg" alt="Dana Jülyen" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Jülyen</h3>
+            <div class="product-price-tag"><span class="price-amount">760 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Sote ve fajita yapımı için özel jülyen doğranmış taze dana eti.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -654,7 +673,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danajulyen" data-name="Dana Jülyen" data-img="assets/dana-julyen-kesim-5dc3-d.jpeg">
+            <button class="add-to-cart-btn" data-id="prod-danajulyen" data-name="Dana Jülyen" data-img="assets/dana-julyen-kesim-5dc3-d.jpeg" data-price="760" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -662,12 +681,13 @@
         </div>
 
         <!-- 20. Dana Rosto -->
-        <div class="product-card" data-category="kirmizi" id="prod-danarosto">
+        <div class="product-card" data-category="kirmizi" id="prod-danarosto" data-price="790" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/dana-rosto.webp" alt="Dana Rosto" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Rosto</h3>
+            <div class="product-price-tag"><span class="price-amount">790 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Fırın yemekleriniz için özel olarak sarılmış ve hazırlanmış dana rosto.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -679,7 +699,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danarosto" data-name="Dana Rosto" data-img="assets/dana-rosto.webp">
+            <button class="add-to-cart-btn" data-id="prod-danarosto" data-name="Dana Rosto" data-img="assets/dana-rosto.webp" data-price="790" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -687,12 +707,13 @@
         </div>
 
         <!-- 21. Dana Ciğer -->
-        <div class="product-card" data-category="kirmizi" id="prod-danaciger">
+        <div class="product-card" data-category="kirmizi" id="prod-danaciger" data-price="580" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/danaciger.avif" alt="Dana Ciğer" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Ciğer</h3>
+            <div class="product-price-tag"><span class="price-amount">580 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Günlük kesim yerli besiden elde edilen taze ve yumuşak dana ciğeri.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -704,7 +725,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danaciger" data-name="Dana Ciğer" data-img="assets/danaciger.avif">
+            <button class="add-to-cart-btn" data-id="prod-danaciger" data-name="Dana Ciğer" data-img="assets/danaciger.avif" data-price="580" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -712,12 +733,13 @@
         </div>
 
         <!-- 22. Dana Tranç -->
-        <div class="product-card" data-category="kirmizi" id="prod-danatranc">
+        <div class="product-card" data-category="kirmizi" id="prod-danatranc" data-price="750" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/danatranc.jpg" alt="Dana Tranç" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Dana Tranç</h3>
+            <div class="product-price-tag"><span class="price-amount">750 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yağsız, az sinirli ve yumuşak yapısıyla fırınlık ve tavalık dana tranç eti.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -729,7 +751,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-danatranc" data-name="Dana Tranç" data-img="assets/danatranc.jpg">
+            <button class="add-to-cart-btn" data-id="prod-danatranc" data-name="Dana Tranç" data-img="assets/danatranc.jpg" data-price="750" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -737,12 +759,13 @@
         </div>
 
         <!-- 23. Kuzu İncik -->
-        <div class="product-card" data-category="kirmizi" id="prod-kuzuincik">
+        <div class="product-card" data-category="kirmizi" id="prod-kuzuincik" data-price="740" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kuzuincik.jpg" alt="Kuzu İncik" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Kuzu İncik</h3>
+            <div class="product-price-tag"><span class="price-amount">740 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Fırın ve haşlama yemekleriniz için yumuşacık, taze kemikli kuzu incik.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -754,7 +777,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-kuzuincik" data-name="Kuzu İncik" data-img="assets/kuzuincik.jpg">
+            <button class="add-to-cart-btn" data-id="prod-kuzuincik" data-name="Kuzu İncik" data-img="assets/kuzuincik.jpg" data-price="740" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -762,12 +785,13 @@
         </div>
 
         <!-- 24. Kuzu Külbastı -->
-        <div class="product-card" data-category="kirmizi" id="prod-kuzukulbasti">
+        <div class="product-card" data-category="kirmizi" id="prod-kuzukulbasti" data-price="890" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kuzukulbasti.jpg" alt="Kuzu Külbastı" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Kuzu Külbastı</h3>
+            <div class="product-price-tag"><span class="price-amount">890 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Kuzunun en lezzetli yerinden dilimlenmiş, ızgaralık ince kuzu külbastı.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -779,7 +803,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-kuzukulbasti" data-name="Kuzu Külbastı" data-img="assets/kuzukulbasti.jpg">
+            <button class="add-to-cart-btn" data-id="prod-kuzukulbasti" data-name="Kuzu Külbastı" data-img="assets/kuzukulbasti.jpg" data-price="890" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -787,12 +811,13 @@
         </div>
 
         <!-- 25. Kuzu Ciğer -->
-        <div class="product-card" data-category="kirmizi" id="prod-kuzuciger">
+        <div class="product-card" data-category="kirmizi" id="prod-kuzuciger" data-price="620" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/kuzu_ciger.jpg" alt="Kuzu Ciğer" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Kuzu Ciğer</h3>
+            <div class="product-price-tag"><span class="price-amount">620 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Arnavut ciğeri ve sote için ideal, taze ve lezzetli kuzu ciğeri.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -804,7 +829,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-kuzuciger" data-name="Kuzu Ciğer" data-img="assets/kuzu_ciger.jpg">
+            <button class="add-to-cart-btn" data-id="prod-kuzuciger" data-name="Kuzu Ciğer" data-img="assets/kuzu_ciger.jpg" data-price="620" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -812,12 +837,13 @@
         </div>
 
         <!-- 26. Tavuk Bonfile -->
-        <div class="product-card" data-category="beyaz" id="prod-tavukbonfile">
+        <div class="product-card" data-category="beyaz" id="prod-tavukbonfile" data-price="260" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/tavukBONFILE.webp" alt="Tavuk Bonfile" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Tavuk Bonfile</h3>
+            <div class="product-price-tag"><span class="price-amount">260 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Izgaralık ve fırınlık, yağı ve sinirleri temizlenmiş taze tavuk bonfile filetoları.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -829,7 +855,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-tavukbonfile" data-name="Tavuk Bonfile" data-img="assets/tavukBONFILE.webp">
+            <button class="add-to-cart-btn" data-id="prod-tavukbonfile" data-name="Tavuk Bonfile" data-img="assets/tavukBONFILE.webp" data-price="260" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -837,12 +863,13 @@
         </div>
 
         <!-- 27. Adana Kebap -->
-        <div class="product-card" data-category="kirmizi" id="prod-adanakebap">
+        <div class="product-card" data-category="kirmizi" id="prod-adanakebap" data-price="740" data-unit="kg">
           <div class="product-img-wrapper">
             <img src="assets/adana.jpg" alt="Adana Kebap" class="product-img">
           </div>
           <div class="product-info">
             <h3 class="product-name">Adana Kebap</h3>
+            <div class="product-price-tag"><span class="price-amount">740 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Zırhta çekilmiş kuzu eti ve özel baharatlarla hazırlanmış enfes Adana kebap.</p>
           <div class="product-action">
             <div class="weight-selector-wrapper">
@@ -854,7 +881,7 @@
             <option value="3 Kg">3 Kg</option>
               </select>
             </div>
-            <button class="add-to-cart-btn" data-id="prod-adanakebap" data-name="Adana Kebap" data-img="assets/adana.jpg">
+            <button class="add-to-cart-btn" data-id="prod-adanakebap" data-name="Adana Kebap" data-img="assets/adana.jpg" data-price="740" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
             </button>
           </div>
@@ -1045,7 +1072,7 @@
       <i class="fa-solid fa-basket-shopping"></i>
       <span class="floating-cart-badge" id="floating-cart-badge">0</span>
     </div>
-    <span class="floating-cart-text">Sepetim</span>
+    <span class="floating-cart-text" id="floating-cart-text">Sepetim</span>
   </button>
 
   <!-- Cart Overlay & Offcanvas Drawer -->
@@ -1065,9 +1092,12 @@
     </div>
 
     <!-- Minimum Sipariş & Ücretsiz Teslimat Bilgilendirme Bandı -->
-    <div class="cart-service-banner">
-      <div class="banner-badge"><i class="fa-solid fa-circle-check"></i> ÜCRETSİZ PAKET SERVİS</div>
-      <p>Alanya merkez içi <strong>minimum 500 TL</strong> siparişlerde teslimat kapınıza kadar <strong>ücretsizdir</strong>.</p>
+    <div class="cart-service-banner" id="cart-service-banner">
+      <div class="banner-badge" id="cart-banner-badge"><i class="fa-solid fa-circle-check"></i> ÜCRETSİZ PAKET SERVİS</div>
+      <p id="cart-banner-text">Alanya merkez içi <strong>minimum 500 ₺</strong> siparişlerde teslimat kapınıza kadar <strong>ücretsizdir</strong>.</p>
+      <div class="min-order-progress" id="min-order-progress" style="display: none;">
+        <div class="min-order-progress-bar" id="min-order-progress-bar"></div>
+      </div>
     </div>
 
     <div class="cart-body">
@@ -1135,14 +1165,22 @@
             <label for="order-note">Sipariş Notu (İsteğe Bağlı)</label>
             <input type="text" id="order-note" placeholder="Örn: Kıyma 2 kez çekilsin, zili çalmayın...">
           </div>
-
-          </div>
         </div>
       </div>
     </div>
 
-    <!-- Sepet Altı Buton -->
+    <!-- Sepet Altı Özet & Buton -->
     <div class="cart-footer" id="cart-footer" style="display: none;">
+      <div class="cart-summary">
+        <div class="cart-summary-row">
+          <span>Paket Servis</span>
+          <span class="cart-free-tag">Ücretsiz</span>
+        </div>
+        <div class="cart-summary-row cart-summary-total">
+          <span>Toplam Tutar</span>
+          <span id="cart-total-price">0 ₺</span>
+        </div>
+      </div>
       <button class="btn-whatsapp-order" id="btn-whatsapp-order">
         <i class="fa-brands fa-whatsapp"></i>
         <span>Siparişi WhatsApp ile Gönder</span>
@@ -1154,6 +1192,6 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- JS Scripts -->
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
