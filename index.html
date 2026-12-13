@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="favicon.png">
 
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -198,14 +198,10 @@
             <div class="product-price-tag"><span class="price-amount">890 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Doğal besi danalardan elde edilen, lokum kıvamında taze antrikot.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-antrikot" data-name="Dana Antrikot" data-img="assets/dana_antrikot.jpg" data-price="890" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -224,14 +220,10 @@
             <div class="product-price-tag"><span class="price-amount">650 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Hijyenik koşullarda günlük taze çekilen, az yağlı dana kıyması.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-kiyma" data-name="Dana Kıyma" data-img="assets/taze_kiyma.png" data-price="650" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -250,14 +242,10 @@
             <div class="product-price-tag"><span class="price-amount">980 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Süt kuzularından hazırlanan, nefis kemikli kuzu pirzola.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-kuzupirzola" data-name="Kuzu Pirzola" data-img="assets/kuzu_pirzola.jpg" data-price="980" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -276,14 +264,10 @@
             <div class="product-price-tag"><span class="price-amount">690 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yemeklik ve kebaplık, sinirlerinden ayıklanmış taze dana kuşbaşı.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danakusbasi" data-name="Dana Kuşbaşı" data-img="assets/DANA-KUSBASI.webp" data-price="690" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -302,14 +286,10 @@
             <div class="product-price-tag"><span class="price-amount">820 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Izgaralık ve tava için özel dilimlenmiş, yumuşak dana biftek.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danabiftek" data-name="Dana Biftek" data-img="assets/dana-biftek-b6f7fb.jpg" data-price="820" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -328,14 +308,10 @@
             <div class="product-price-tag"><span class="price-amount">950 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Geleneksel yöntemlerle hazırlanan, lokum kıvamında taze dana kavurma.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danakavurma" data-name="Dana Kavurma" data-img="assets/dana-kavurmalik-et-65-407.jpg" data-price="950" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -354,14 +330,10 @@
             <div class="product-price-tag"><span class="price-amount">640 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yemeklere eşsiz lezzet katan, ilikli ve taze dana incik dilimleri.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danaincik" data-name="Dana İncik (Ossobuco)" data-img="assets/dana-osso-buco-5e815e.webp" data-price="640" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -380,14 +352,10 @@
             <div class="product-price-tag"><span class="price-amount">780 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Az yağlı süt kuzusundan hazırlanmış taze yemeklik kuzu kuşbaşı.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-kuzukusbasi" data-name="Kuzu Kuşbaşı" data-img="assets/kuzu-az-yagli-kusbasi-f9eb6a.webp" data-price="780" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -406,14 +374,10 @@
             <div class="product-price-tag"><span class="price-amount">1.150 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yağsız, son derece yumuşak ve lokum kıvamında premium dana bonfile.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danabonfile" data-name="Dana Bonfile" data-img="assets/dana_bonfile.avif" data-price="1150" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -432,14 +396,10 @@
             <div class="product-price-tag"><span class="price-amount">240 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yüksek proteinli, taze temizlenmiş kemiksiz tavuk göğsü fileto.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-tavukgogsu" data-name="Tavuk Göğsü" data-img="assets/tavuk_gogsu.jpg" data-price="240" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -458,14 +418,10 @@
             <div class="product-price-tag"><span class="price-amount">260 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Mangallık ve fırınlık, taze kuru yolma tavuk kanatları.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-tavukkanat" data-name="Tavuk Kanat" data-img="assets/kuru-yolma-tavuk-kanat-700-gr-kandazla-8044a-.jpg" data-price="260" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -484,14 +440,10 @@
             <div class="product-price-tag"><span class="price-amount">220 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Soslamaya ve ızgaraya uygun, taze kemikli tavuk kelebek kesim.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-tavukkelebek" data-name="Tavuk Kelebek" data-img="assets/tavuk-kelebek-kemikli-mi-822893ca-a15b-45ca-b876-223141cc06b8.avif" data-price="220" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -510,14 +462,10 @@
             <div class="product-price-tag"><span class="price-amount">250 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Izgaralık taze tavuk pirzola, sulu ve lezzetli kemiksiz et.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-tavukpirzola" data-name="Tavuk Pirzola" data-img="assets/tavuk-pirzola-5eab-1.webp" data-price="250" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -536,14 +484,10 @@
             <div class="product-price-tag"><span class="price-amount">195 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Fırınlık ve haşlamalık, derisi üzerinde taze tavuk bagetler.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-tavukbaget" data-name="Tavuk Baget" data-img="assets/tavuk_baget.jpg" data-price="195" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -562,12 +506,10 @@
             <div class="product-price-tag"><span class="price-amount">210 ₺</span><span class="price-unit">/ adet</span></div>
             <p class="product-desc">Fırınlık ve haşlamalık, temizlenmiş taze bütün çiftlik tavuğu.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="1 Adet">1 Adet</option>
-            <option value="2 Adet">2 Adet</option>
-            <option value="3 Adet">3 Adet</option>
-              </select>
+            <div class="weight-stepper" data-unit="adet">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Adedi Azalt" disabled>-</button>
+              <span class="weight-value" data-weight="1 Adet">1 Adet</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Adedi Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-butuntavuk" data-name="Bütün Tavuk" data-img="assets/butun_tavuk.jpeg" data-price="210" data-unit="adet">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -586,14 +528,10 @@
             <div class="product-price-tag"><span class="price-amount">175 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Sulu ve lezzetli taze tavuk kalçalı but dilimleri.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-kalcalibut" data-name="Tavuk Kalçalı But" data-img="assets/kalcali_but.jpg" data-price="175" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -612,14 +550,10 @@
             <div class="product-price-tag"><span class="price-amount">680 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Geleneksel tarifimizle günlük yoğrulan ev yapımı kasap köfte.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-kasapkofte" data-name="Kasap Köfte" data-img="assets/kasap_kofte.jpg" data-price="680" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -638,14 +572,10 @@
             <div class="product-price-tag"><span class="price-amount">850 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Kendi imalatımız olan, özel baharatlı doğal kurutulmuş kasap sucuğu.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-sucuk" data-name="Kasap Sucuk" data-img="assets/kasap_sucuk.jpg" data-price="850" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -664,14 +594,10 @@
             <div class="product-price-tag"><span class="price-amount">760 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Sote ve fajita yapımı için özel jülyen doğranmış taze dana eti.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danajulyen" data-name="Dana Jülyen" data-img="assets/dana-julyen-kesim-5dc3-d.jpeg" data-price="760" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -690,14 +616,10 @@
             <div class="product-price-tag"><span class="price-amount">790 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Fırın yemekleriniz için özel olarak sarılmış ve hazırlanmış dana rosto.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danarosto" data-name="Dana Rosto" data-img="assets/dana-rosto.webp" data-price="790" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -716,14 +638,10 @@
             <div class="product-price-tag"><span class="price-amount">580 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Günlük kesim yerli besiden elde edilen taze ve yumuşak dana ciğeri.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danaciger" data-name="Dana Ciğer" data-img="assets/danaciger.avif" data-price="580" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -742,14 +660,10 @@
             <div class="product-price-tag"><span class="price-amount">750 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Yağsız, az sinirli ve yumuşak yapısıyla fırınlık ve tavalık dana tranç eti.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-danatranc" data-name="Dana Tranç" data-img="assets/danatranc.jpg" data-price="750" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -768,14 +682,10 @@
             <div class="product-price-tag"><span class="price-amount">740 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Fırın ve haşlama yemekleriniz için yumuşacık, taze kemikli kuzu incik.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-kuzuincik" data-name="Kuzu İncik" data-img="assets/kuzuincik.jpg" data-price="740" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -794,14 +704,10 @@
             <div class="product-price-tag"><span class="price-amount">890 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Kuzunun en lezzetli yerinden dilimlenmiş, ızgaralık ince kuzu külbastı.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-kuzukulbasti" data-name="Kuzu Külbastı" data-img="assets/kuzukulbasti.jpg" data-price="890" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -820,14 +726,10 @@
             <div class="product-price-tag"><span class="price-amount">620 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Arnavut ciğeri ve sote için ideal, taze ve lezzetli kuzu ciğeri.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-kuzuciger" data-name="Kuzu Ciğer" data-img="assets/kuzu_ciger.jpg" data-price="620" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -846,14 +748,10 @@
             <div class="product-price-tag"><span class="price-amount">260 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Izgaralık ve fırınlık, yağı ve sinirleri temizlenmiş taze tavuk bonfile filetoları.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-tavukbonfile" data-name="Tavuk Bonfile" data-img="assets/tavukBONFILE.webp" data-price="260" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -872,14 +770,10 @@
             <div class="product-price-tag"><span class="price-amount">740 ₺</span><span class="price-unit">/ kg</span></div>
             <p class="product-desc">Zırhta çekilmiş kuzu eti ve özel baharatlarla hazırlanmış enfes Adana kebap.</p>
           <div class="product-action">
-            <div class="weight-selector-wrapper">
-              <select class="weight-select" aria-label="Miktar Seç">
-                <option value="500 Gr">500 Gr</option>
-            <option value="1 Kg" selected>1 Kg</option>
-            <option value="1.5 Kg">1.5 Kg</option>
-            <option value="2 Kg">2 Kg</option>
-            <option value="3 Kg">3 Kg</option>
-              </select>
+            <div class="weight-stepper" data-unit="kg">
+              <button type="button" class="weight-step-btn weight-minus" aria-label="Miktarı Azalt">-</button>
+              <span class="weight-value" data-weight="1 Kg">1 Kg</span>
+              <button type="button" class="weight-step-btn weight-plus" aria-label="Miktarı Artır">+</button>
             </div>
             <button class="add-to-cart-btn" data-id="prod-adanakebap" data-name="Adana Kebap" data-img="assets/adana.jpg" data-price="740" data-unit="kg">
               <i class="fa-solid fa-cart-plus"></i> Ekle
@@ -1192,6 +1086,6 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- JS Scripts -->
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

@@ -115,18 +115,24 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.round(amount).toLocaleString('tr-TR') + ' ₺';
   }
 
+  const WEIGHT_STEPS_KG = [
+    '250 Gr', '500 Gr', '750 Gr', '1 Kg',
+    '1.25 Kg', '1.5 Kg', '1.75 Kg', '2 Kg',
+    '2.5 Kg', '3 Kg', '3.5 Kg', '4 Kg', '5 Kg'
+  ];
+
+  const WEIGHT_STEPS_ADET = [
+    '1 Adet', '2 Adet', '3 Adet', '4 Adet', '5 Adet',
+    '6 Adet', '7 Adet', '8 Adet', '9 Adet', '10 Adet'
+  ];
+
   function getWeightMultiplier(weightLabel) {
-    const map = {
-      '500 Gr': 0.5,
-      '1 Kg': 1,
-      '1.5 Kg': 1.5,
-      '2 Kg': 2,
-      '3 Kg': 3,
-      '1 Adet': 1,
-      '2 Adet': 2,
-      '3 Adet': 3
-    };
-    return map[weightLabel] || 1;
+    if (!weightLabel) return 1;
+    const text = String(weightLabel).trim();
+    const num = parseFloat(text.replace(',', '.'));
+    if (isNaN(num)) return 1;
+    if (/gr/i.test(text)) return num / 1000;
+    return num;
   }
 
   function getProductBasePrice(id) {
@@ -200,26 +206,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   } catch (e) {}
 
-  // Dynamic Price Update on Card Weight Change
+  // Dynamic Weight/Gram Stepper & Live Price Update on Product Cards
   document.querySelectorAll('.product-card').forEach(card => {
-    const select = card.querySelector('.weight-select');
+    const stepper = card.querySelector('.weight-stepper');
+    const minusBtn = card.querySelector('.weight-minus');
+    const plusBtn = card.querySelector('.weight-plus');
+    const valueEl = card.querySelector('.weight-value');
     const amountEl = card.querySelector('.price-amount');
     const unitEl = card.querySelector('.price-unit');
     const basePrice = parseFloat(card.getAttribute('data-price')) || 0;
     const baseUnit = card.getAttribute('data-unit') || 'kg';
 
-    if (select && amountEl && unitEl && basePrice > 0) {
-      select.addEventListener('change', () => {
-        const selected = select.value;
-        const mult = getWeightMultiplier(selected);
-        const calcPrice = basePrice * mult;
-        amountEl.textContent = formatTL(calcPrice);
-        if (selected === '1 Kg' || selected === '1 Adet') {
-          unitEl.textContent = `/ ${baseUnit}`;
-        } else {
-          unitEl.textContent = `/ ${selected.toLowerCase()}`;
+    if (stepper && minusBtn && plusBtn && valueEl) {
+      const steps = baseUnit === 'adet' ? WEIGHT_STEPS_ADET : WEIGHT_STEPS_KG;
+      let currentIndex = steps.indexOf(valueEl.getAttribute('data-weight') || valueEl.textContent.trim());
+      if (currentIndex === -1) {
+        currentIndex = baseUnit === 'adet' ? 0 : steps.indexOf('1 Kg');
+      }
+
+      const syncStepperUI = () => {
+        const selected = steps[currentIndex];
+        valueEl.textContent = selected;
+        valueEl.setAttribute('data-weight', selected);
+        minusBtn.disabled = currentIndex <= 0;
+        plusBtn.disabled = currentIndex >= steps.length - 1;
+
+        if (amountEl && unitEl && basePrice > 0) {
+          const mult = getWeightMultiplier(selected);
+          const calcPrice = basePrice * mult;
+          amountEl.textContent = formatTL(calcPrice);
+          if (selected === '1 Kg' || selected === '1 Adet') {
+            unitEl.textContent = `/ ${baseUnit}`;
+          } else {
+            unitEl.textContent = `/ ${selected.toLowerCase()}`;
+          }
+        }
+      };
+
+      minusBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          syncStepperUI();
         }
       });
+
+      plusBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (currentIndex < steps.length - 1) {
+          currentIndex += 1;
+          syncStepperUI();
+        }
+      });
+
+      syncStepperUI();
     }
   });
 
@@ -397,8 +439,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Get selected weight/amount
       let weight = '1 Kg';
-      const select = card ? card.querySelector('.weight-select') : null;
-      if (select) weight = select.value;
+      const weightValEl = card ? card.querySelector('.weight-value') : null;
+      if (weightValEl) {
+        weight = weightValEl.getAttribute('data-weight') || weightValEl.textContent.trim();
+      }
 
       // Check if item already exists in cart with same weight
       const existingItem = cart.find(item => item.id === id && item.weight === weight);
